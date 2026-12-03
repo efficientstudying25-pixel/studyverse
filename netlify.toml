@@ -1,0 +1,10 @@
+[build]
+  publish = "frontend"
+
+# Proxy API calls through Netlify so the browser sees ONE origin (first-party cookies, no CORS/Safari problems).
+# Replace the URL with your Render service URL.
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-SERVICE.onrender.com/api/:splat"
+  status = 200
+  force = true

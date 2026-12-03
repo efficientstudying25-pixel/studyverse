@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: studyverse-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "false"
+      - key: DATABASE_SSL
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: LEADERBOARD_TZ
+        value: UTC
+      - key: DATABASE_URL
+        sync: false        # paste your Supabase connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false        # e.g. https://your-site.netlify.app
